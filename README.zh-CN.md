@@ -34,10 +34,10 @@ Shortest Path Problems* 第 6 节的公开问题 · 使用 lean 4 与 Mathlib �
 > [!IMPORTANT]
 > **哪些已经检查，哪些没有。**
 >
-> - **计算机已检查：**在 [`StochasticLabelSetting/`](StochasticLabelSetting/) 给出的定义下，
+> - <strong>计算机已检查：</strong>在 [`StochasticLabelSetting/`](StochasticLabelSetting/) 给出的定义下，
 >   上述定理是正确的，由 lean 机械验证，证明只用到标准公理 `propext`、
 >   `Classical.choice`、`Quot.sound`。
-> - **还没有任何人检查：**这些定义是否确实刻画了原问题。目前没有专家审查过。值得审查的地方：
+> - <strong>还没有任何人检查：</strong>这些定义是否确实刻画了原问题。目前没有专家审查过。值得审查的地方：
 >   - 博弈是**同时行动**、**混合策略**的；每个状态的值是局部*矩阵博弈*的值。题库对问题的转述把最优性方程写成
 >     纯策略的 $`\min_a\max_b`$，那是另一个（相继行动的）方程；二者只在局部博弈有纯鞍点时一致。原论文这一段只说了
 >     "两个对立的参与者"。
