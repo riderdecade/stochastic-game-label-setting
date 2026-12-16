@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A mixed-action label-setting criterion for finite stochastic shortest-path games: a lean 4 formalization"
+type: software
+authors:
+  - name: "Nobody"
+repository-code: "https://github.com/OWNER/stochastic-game-label-setting"
+license: Apache-2.0
+keywords:
+  - stochastic shortest-path games
+  - label-setting methods
+  - Dijkstra's algorithm
+  - zero-sum stochastic games
+  - mixed strategies
+  - lean 4
