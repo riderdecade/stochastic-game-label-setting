@@ -29,7 +29,7 @@ Shortest Path Problems* 第 6 节的公开问题 · 使用 lean 4 与 Mathlib �
 | | 本仓库证明的结果 | lean 定理 |
 | --- | --- | --- |
 | 判据与算法 | 如果有限的、同时行动的零和随机最短路博弈满足*回退与间隔判据*，则 Dial 式的**分桶 label-setting** 运行会定下所有状态，标号非负 | [`main_bucket_run_pathwise_stationary_saddle`](StochasticLabelSetting/Results.lean) |
-| 最优策略 | 标号就是博弈的值：存在**平稳**混合策略 $\sigma^\*,\tau^\*$，使得对对手的**任意历史依赖**混合策略 $\tau'$、$\sigma'$ 都有 $J(\sigma^\*,\tau')\le U\le J(\sigma',\tau^\*)$；$J$ 是无限轨道上的期望总成本（可能为 $+\infty$） | 同一定理 |
+| 最优策略 | 标号就是博弈的值：存在**平稳**混合策略 $\sigma^{\ast},\tau^{\ast}$，使得对对手的**任意历史依赖**混合策略 $\tau'$、$\sigma'$ 都有 $J(\sigma^{\ast},\tau')\le U\le J(\sigma',\tau^{\ast})$；$J$ 是无限轨道上的期望总成本（可能为 $+\infty$） | 同一定理 |
 | 收益的语义 | 无限轨道空间上的期望总成本等于有限时域期望成本的上确界 | [`main_pathPayoff_eq_totalCost`](StochasticLabelSetting/Results.lean) |
 | 例子 | 循环例子中的局部 $2\times2$ 博弈，双方均匀混合是最优的，值为 $379/400$ | [`main_example_exact_value`](StochasticLabelSetting/Results.lean) |
 

@@ -30,7 +30,7 @@ with the algorithm it justifies.
 | | What is proved here | lean theorem |
 | --- | --- | --- |
 | Criterion and algorithm | If a finite simultaneous zero-sum stochastic shortest-path game satisfies the *fallback and margin criterion*, a Dial-style **bucket label-setting run** settles every state, with nonnegative labels | [`main_bucket_run_pathwise_stationary_saddle`](StochasticLabelSetting/Results.lean) |
-| Optimal play | The labels are the value of the game: there are **stationary** mixed strategies $\sigma^\*,\tau^\*$ such that $J(\sigma^\*,\tau')\le U\le J(\sigma',\tau^\*)$ against **every history-dependent** mixed strategy $\tau'$, $\sigma'$ of the opponent; $J$ is the expected total cost on infinite trajectories (possibly $+\infty$) | the same theorem |
+| Optimal play | The labels are the value of the game: there are **stationary** mixed strategies $\sigma^{\ast},\tau^{\ast}$ such that $J(\sigma^{\ast},\tau')\le U\le J(\sigma',\tau^{\ast})$ against **every history-dependent** mixed strategy $\tau'$, $\sigma'$ of the opponent; $J$ is the expected total cost on infinite trajectories (possibly $+\infty$) | the same theorem |
 | Payoff semantics | The expected total cost on the infinite trajectory space equals the supremum of the finite-horizon expected costs | [`main_pathPayoff_eq_totalCost`](StochasticLabelSetting/Results.lean) |
 | Example | In the local $2\times2$ game of the cyclic example the uniform mixtures are optimal and the value is $379/400$ | [`main_example_exact_value`](StochasticLabelSetting/Results.lean) |
 
