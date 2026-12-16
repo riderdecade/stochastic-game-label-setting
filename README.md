@@ -1,7 +1,5 @@
 # A label-setting criterion for stochastic shortest-path games with mixed actions
 
-[![Verify](https://github.com/OWNER/stochastic-game-label-setting/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
-
 Open problem from Gaspard and Vladimirsky, *Monotone Causality in Opportunistically
 Stochastic Shortest Path Problems* · Section 6 · formalized in lean 4 with Mathlib
 
@@ -30,9 +28,9 @@ with the algorithm it justifies.
 | | What is proved here | lean theorem |
 | --- | --- | --- |
 | Criterion and algorithm | If a finite simultaneous zero-sum stochastic shortest-path game satisfies the *fallback and margin criterion*, a Dial-style **bucket label-setting run** settles every state, with nonnegative labels | [`main_bucket_run_pathwise_stationary_saddle`](StochasticLabelSetting/Results.lean) |
-| Optimal play | The labels are the value of the game: there are **stationary** mixed strategies $\sigma^{\ast},\tau^{\ast}$ such that $J(\sigma^{\ast},\tau')\le U\le J(\sigma',\tau^{\ast})$ against **every history-dependent** mixed strategy $\tau'$, $\sigma'$ of the opponent; $J$ is the expected total cost on infinite trajectories (possibly $+\infty$) | the same theorem |
+| Optimal play | The labels are the value of the game: there are **stationary** mixed strategies $`\sigma^{\ast},\tau^{\ast}`$ such that $`J(\sigma^{\ast},\tau')\le U\le J(\sigma',\tau^{\ast})`$ against **every history-dependent** mixed strategy $`\tau'`$, $`\sigma'`$ of the opponent; $`J`$ is the expected total cost on infinite trajectories (possibly $`+\infty`$) | the same theorem |
 | Payoff semantics | The expected total cost on the infinite trajectory space equals the supremum of the finite-horizon expected costs | [`main_pathPayoff_eq_totalCost`](StochasticLabelSetting/Results.lean) |
-| Example | In the local $2\times2$ game of the cyclic example the uniform mixtures are optimal and the value is $379/400$ | [`main_example_exact_value`](StochasticLabelSetting/Results.lean) |
+| Example | In the local $`2\times2`$ game of the cyclic example the uniform mixtures are optimal and the value is $`379/400`$ | [`main_example_exact_value`](StochasticLabelSetting/Results.lean) |
 
 > [!IMPORTANT]
 > **What is checked, and what is not.**
@@ -45,17 +43,17 @@ with the algorithm it justifies.
 >   source. No expert has reviewed them. Points that deserve review:
 >   - The game is **simultaneous** with **mixed** strategies; its value is the value of
 >     the local *matrix game* at each state. The catalog's paraphrase of the problem writes
->     the optimality equation with a pure $\min_a\max_b$, which is a different (sequential)
+>     the optimality equation with a pure $`\min_a\max_b`$, which is a different (sequential)
 >     equation; the two agree only when the local games have pure saddle points. The source
 >     text itself only says "two antagonistic players".
->   - Stage costs are **strictly positive** (the catalog paraphrase allows $\ge 0$).
+>   - Stage costs are **strictly positive** (the catalog paraphrase allows $`\ge 0`$).
 >   - The criterion is **sufficient only**; no claim is made that it covers every game for
 >     which label-setting works.
 >   - The "algorithm" is a mathematical specification: tentative labels are the unique
 >     zeros of scalar equations, defined by choice. No running time or numerical analysis
 >     is claimed.
 >   - The three-state example of the paper is **not** instantiated as a game in lean. What is
->     checked is its rational arithmetic and the saddle property of its local $2\times2$ game.
+>     checked is its rational arithmetic and the saddle property of its local $`2\times2`$ game.
 > - **No claim to be first**, and the problem is not claimed to be "solved": the source
 >   asks for criteria in general, and this is one criterion in one class.
 
@@ -74,24 +72,24 @@ one by one, and what is then the value and how do the players play?
 
 | Object | Definition |
 | --- | --- |
-| Game | finitely many nonterminal states $X$, absorbing terminal $\mathsf T$; at $x\in X$ finite nonempty action sets $A_x$ (Min), $B_x$ (Max) |
-| Stage | joint action $(a,b)$ costs $c_x(a,b)>0$ and moves to $y$ with probability $p_x(a,b,y)$; $p_x(a,b,x)<1$ (self-loops allowed) |
-| Strategies | history-dependent behavior strategies: for every history $h$ in an arbitrary history type $H$ with an update rule, and every state $x$, a mixed action; **stationary** if independent of $h$ |
-| Payoff | $J=\mathbb E[\sum_k c_k]\in[0,\infty]$ on the Ionescu-Tulcea trajectory measure |
-| Local game | $Q_x(U,u)_{ab}=c_x(a,b)+\sum_{y\ne x}p_x(a,b,y)U_y-(1-p_x(a,b,x))u$; its value $\operatorname{val}$ is the value of the full-simplex matrix game |
-| Criterion | deterministic *fallback jumps* (with cost bounds $d_x(y)$) to every possible nonself successor $y$ of every action, a fallback path to $\mathsf T$ from every state, and for all $x,a$, every nonself successor $z$ of $a$ and **every** Max action $b$: $c_x(a,b)>\sum_{y\ne z}p_x(a,b,y)\,d_x(y)$, the sum over the nonself successors $y$ of $a$ other than $z$ |
-| Label setting | start with $\{\mathsf T\}$, label $0$; settle usable states whose *tentative label* (the zero of $u\mapsto\operatorname{val}Q_x(U,u)$ over the rows whose successors are all settled) is least; the **bucket** version settles all tentative labels in $[k\eta,(k+1)\eta)$ at once |
+| Game | finitely many nonterminal states $`X`$, absorbing terminal $`\mathsf T`$; at $`x\in X`$ finite nonempty action sets $`A_x`$ (Min), $`B_x`$ (Max) |
+| Stage | joint action $`(a,b)`$ costs $`c_x(a,b)>0`$ and moves to $`y`$ with probability $`p_x(a,b,y)`$; $`p_x(a,b,x)<1`$ (self-loops allowed) |
+| Strategies | history-dependent behavior strategies: for every history $`h`$ in an arbitrary history type $`H`$ with an update rule, and every state $`x`$, a mixed action; **stationary** if independent of $`h`$ |
+| Payoff | $`J=\mathbb E[\sum_k c_k]\in[0,\infty]`$ on the Ionescu-Tulcea trajectory measure |
+| Local game | $`Q_x(U,u)_{ab}=c_x(a,b)+\sum_{y\ne x}p_x(a,b,y)U_y-(1-p_x(a,b,x))u`$; its value $`\operatorname{val}`$ is the value of the full-simplex matrix game |
+| Criterion | deterministic *fallback jumps* (with cost bounds $`d_x(y)`$) to every possible nonself successor $`y`$ of every action, a fallback path to $`\mathsf T`$ from every state, and for all $`x,a`$, every nonself successor $`z`$ of $`a`$ and **every** Max action $`b`$: $`c_x(a,b)>\sum_{y\ne z}p_x(a,b,y)\,d_x(y)`$, the sum over the nonself successors $`y`$ of $`a`$ other than $`z`$ |
+| Label setting | start with $`\{\mathsf T\}`$, label $`0`$; settle usable states whose *tentative label* (the zero of $`u\mapsto\operatorname{val}Q_x(U,u)`$ over the rows whose successors are all settled) is least; the **bucket** version settles all tentative labels in $`[k\eta,(k+1)\eta)`$ at once |
 
 Full definitions and their formal names: [docs/problem.md](docs/problem.md).
 
 ### An example
 
-Three states $x,y,w$. At $x$, Min has three deterministic fallbacks (cost $1$ to $\mathsf T$,
-$y$, $w$) and two stochastic actions; Max has two actions. After $y$ (label $1/10$) and
-$w$ (label $1/5$) are settled, the local game at $x$ has the rows
-$(1,1)$, $(1.1,1.1)$, $(1.2,1.2)$, $(\tfrac{53}{50},\tfrac{167}{200})$, $(\tfrac{167}{200},\tfrac{53}{50})$.
+Three states $`x,y,w`$. At $`x`$, Min has three deterministic fallbacks (cost $`1`$ to $`\mathsf T`$,
+$`y`$, $`w`$) and two stochastic actions; Max has two actions. After $`y`$ (label $`1/10`$) and
+$`w`$ (label $`1/5`$) are settled, the local game at $`x`$ has the rows
+$`(1,1)`$, $`(1.1,1.1)`$, $`(1.2,1.2)`$, $`(\tfrac{53}{50},\tfrac{167}{200})`$, $`(\tfrac{167}{200},\tfrac{53}{50})`$.
 Both players mixing uniformly over the stochastic actions is optimal and gives value
-$379/400<1$. The transition graph has the cycle $x\to y\to x$. This local game is
+$`379/400<1`$. The transition graph has the cycle $`x\to y\to x`$. This local game is
 checked in lean ([`Example.lean`](StochasticLabelSetting/Example.lean)); see the paper, Section 8.
 
 ## Verify it yourself
@@ -100,7 +98,7 @@ You need [elan](https://github.com/leanprover/elan) (it installs the pinned lean
 version automatically), `git`, `bash`, and about 10 GB of free disk space.
 
 ```sh
-git clone <this repository> stochastic-game-label-setting
+git clone https://github.com/riderdecade/stochastic-game-label-setting.git stochastic-game-label-setting
 cd stochastic-game-label-setting
 scripts/verify.sh
 ```
@@ -143,8 +141,8 @@ Names are in the namespace `MixedLabelSetting`.
 | Theorem | What it says | File |
 | --- | --- | --- |
 | `main_bucket_run_pathwise_stationary_saddle` | bucket run settles all states; stationary saddle point against history-dependent opponents, for the literal trajectory-expected cost | [Results](StochasticLabelSetting/Results.lean) |
-| `main_pathPayoff_eq_totalCost` | trajectory-expected total cost $=\sup_n$ of horizon costs | [Results](StochasticLabelSetting/Results.lean) |
-| `main_example_exact_value` | the local game of the example has value $379/400$ | [Results](StochasticLabelSetting/Results.lean) |
+| `main_pathPayoff_eq_totalCost` | trajectory-expected total cost $`=\sup_n`$ of horizon costs | [Results](StochasticLabelSetting/Results.lean) |
+| `main_example_exact_value` | the local game of the example has value $`379/400`$ | [Results](StochasticLabelSetting/Results.lean) |
 | `LabelSettingCriterion.bucket_run_pathwise_stationary_saddle` | the theorem behind the first line | [PathwiseSaddle](StochasticLabelSetting/PathwiseSaddle.lean) |
 | `LabelSettingCriterion.bucket_run_stationary_saddle` | the same with the recursively defined payoff `totalCost` | [Value](StochasticLabelSetting/Value.lean) |
 | `StochasticGame.pathMeasure_totalCost_eq_totalCost` | the identification of the two payoffs | [FiniteHorizonLaw](StochasticLabelSetting/FiniteHorizonLaw.lean) |
@@ -161,7 +159,7 @@ mathematical proof: [paper/paper.pdf](paper/paper.pdf).
 | --- | --- | --- |
 | Ask | criteria for applicability of label-setting to stochastic shortest-path games with two antagonistic players | one sufficient criterion, with algorithm and optimal strategies |
 | Players | two antagonistic players; actions determine the successor distribution | simultaneous, private, mixed actions; history-dependent strategies; zero-sum |
-| Costs | not restricted in the passage; the catalog states $\ge0$ | strictly positive |
+| Costs | not restricted in the passage; the catalog states $`\ge0`$ | strictly positive |
 | Graph | general | finite; cycles and self-loops allowed |
 | Output | (not specified) | value, stationary optimal strategies, and the settling procedure |
 
