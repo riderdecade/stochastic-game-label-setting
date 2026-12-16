@@ -76,9 +76,34 @@ one by one, and what is then the value and how do the players play?
 | Stage | joint action $`(a,b)`$ costs $`c_x(a,b)>0`$ and moves to $`y`$ with probability $`p_x(a,b,y)`$; $`p_x(a,b,x)<1`$ (self-loops allowed) |
 | Strategies | history-dependent behavior strategies: for every history $`h`$ in an arbitrary history type $`H`$ with an update rule, and every state $`x`$, a mixed action; **stationary** if independent of $`h`$ |
 | Payoff | $`J=\mathbb E[\sum_k c_k]\in[0,\infty]`$ on the Ionescu-Tulcea trajectory measure |
-| Local game | $`Q_x(U,u)_{ab}=c_x(a,b)+\sum_{y\ne x}p_x(a,b,y)U_y-(1-p_x(a,b,x))u`$; its value $`\operatorname{val}`$ is the value of the full-simplex matrix game |
-| Criterion | deterministic *fallback jumps* (with cost bounds $`d_x(y)`$) to every possible nonself successor $`y`$ of every action, a fallback path to $`\mathsf T`$ from every state, and for all $`x,a`$, every nonself successor $`z`$ of $`a`$ and **every** Max action $`b`$: $`c_x(a,b)>\sum_{y\ne z}p_x(a,b,y)\,d_x(y)`$, the sum over the nonself successors $`y`$ of $`a`$ other than $`z`$ |
-| Label setting | start with $`\{\mathsf T\}`$, label $`0`$; settle usable states whose *tentative label* (the zero of $`u\mapsto\operatorname{val}Q_x(U,u)`$ over the rows whose successors are all settled) is least; the **bucket** version settles all tentative labels in $`[k\eta,(k+1)\eta)`$ at once |
+
+#### Local game
+
+The local payoff matrix has entries
+
+```math
+Q_x(U,u)_{ab}=c_x(a,b)+\sum_{y\ne x}p_x(a,b,y)U_y-(1-p_x(a,b,x))u
+```
+
+$`\mathrm{val}`$ denotes the value of this matrix game when both players may mix over their full probability simplices.
+
+#### Criterion
+
+For every possible nonself successor $`y`$ of every action, Min must have a deterministic *fallback jump* to that successor with cost bounded by $`d_x(y)`$. Every state must have a fallback path to $`\mathsf T`$.
+
+For each $`x,a`$, each nonself successor $`z`$ of $`a`$, and **every** Max action $`b`$, the following margin must hold.
+
+```math
+c_x(a,b)>\sum_{y\ne z}p_x(a,b,y)\,d_x(y)
+```
+
+The sum runs over the nonself successors $`y`$ of $`a`$ other than $`z`$.
+
+#### Label setting
+
+Start with $`\{\mathsf T\}`$ and label $`0`$. At each usable state, restrict the matrix to rows whose successors are all settled. The *tentative label* is the zero of $`u\mapsto\mathrm{val}\bigl(Q_x(U,u)\bigr)`$ for this restricted matrix.
+
+Settle a usable state with the least tentative label. The **bucket** version settles all states with tentative labels in $`[k\eta,(k+1)\eta)`$ at once.
 
 Full definitions and their formal names: [docs/problem.md](docs/problem.md).
 

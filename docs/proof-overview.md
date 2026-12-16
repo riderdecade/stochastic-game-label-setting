@@ -11,8 +11,8 @@ for the expected total cost on infinite trajectories.
 
 ## 1. Matrix games without a minimax axiom (paper, Section 2)
 
-A *value certificate* of a matrix is a pair of mixtures with a number $v$ such that Min's
-mixture holds every column at most $v$ and Max's mixture holds every row at least $v$
+A *value certificate* of a matrix is a pair of mixtures with a number $`v`$ such that Min's
+mixture holds every column at most $`v`$ and Max's mixture holds every row at least $`v`$
 (`ValueCertificate`, [`FiniteGame.lean`](../StochasticLabelSetting/FiniteGame.lean)). The one-sided
 bounds (`ValueCertificate.upper`, `.lower`) and uniqueness of the value are in the same file.
 Existence for every finite nonempty real matrix, `finiteGameCertificate`
@@ -23,18 +23,18 @@ is separated from the open lower orthant by a hyperplane whose normal gives Max'
 ## 2. Local lemmas (paper, Section 4)
 
 - **Entry test.** `positive_new_row` ([`Margin.lean`](../StochasticLabelSetting/Margin.lean)):
-  if $U_z\ge\ell$ and $U_y+d_y\ge\ell$ for the other successors, then the margin inequality
-  makes $c+\sum p\,U-(1-q)\ell$ strictly positive. No division by $p(z)$ occurs, so columns
-  with $p(z)=0$ are covered. Specialized to games as `LabelSettingCriterion.positive_shift`,
+  if $`U_z\ge\ell`$ and $`U_y+d_y\ge\ell`$ for the other successors, then the margin inequality
+  makes $`c+\sum p\,U-(1-q)\ell`$ strictly positive. No division by $`p(z)`$ occurs, so columns
+  with $`p(z)=0`$ are covered. Specialized to games as `LabelSettingCriterion.positive_shift`,
   `newly_usable_positive_shift`, `excluded_row_positive`
   ([`StochasticGame.lean`](../StochasticLabelSetting/StochasticGame.lean)).
 - **Scalar root with self-loops.** `shifted_root_unique`, `shifted_root_exists`
   ([`Loops.lean`](../StochasticLabelSetting/Loops.lean)): the value of the shifted matrix drops by
-  between $\varepsilon h$ and $h$ when $u$ increases by $h$, so it has a unique zero.
+  between $`\varepsilon h`$ and $`h`$ when $`u`$ increases by $`h`$, so it has a unique zero.
   Game versions: `StochasticGame.restricted_root_exists`, `restricted_root_unique`.
 - **Fallback bounds.** `fallback_root_upper_bound`, `support_root_upper_bound`,
   `restricted_support_root_upper`: a usable fallback row bounds the tentative label by
-  $U_y+d_x(y)$.
+  $`U_y+d_x(y)`$.
 - **Extending certificates.** `max_witness_survives`, `appended_full_bellman`,
   `restricted_zero_extends` ([`Labels.lean`](../StochasticLabelSetting/Labels.lean)):
   a Max certificate of the old rows stays valid after rows with positive entries are added;
@@ -78,19 +78,19 @@ from the certificates' mixtures.
 
 ## 5. The bucket run (paper, Section 7)
 
-- `exists_uniform_margin`, `exists_bucket_threshold`: a width $\eta>0$ with
-  $2\eta\le$ every margin gap (finitely many gaps).
-- `bucket_optimal_row_gap`: a row with a successor of label above $U_x-\eta$ is strictly
+- `exists_uniform_margin`, `exists_bucket_threshold`: a width $`\eta>0`$ with
+  $`2\eta\le`$ every margin gap (finitely many gaps).
+- `bucket_optimal_row_gap`: a row with a successor of label above $`U_x-\eta`$ is strictly
   positive in every column, so Min's optimal mixture gives it weight zero
   (`exists_bellman_bucket_gap`).
 - `bucket_candidate_iff_true_bucket`, `bucketCandidates_eq_true_bucket`,
   `bucket_step_settled_eq_prefix`, `bucket_step_labels_correct`: for settled set
-  $\{U<L\}$ with correct labels, the usable states with tentative label below $L+\eta$ are exactly
-  those with $U\in[L,L+\eta)$ and their tentative labels are exact. Lower bound: restricting
+  $`\{U<L\}`$ with correct labels, the usable states with tentative label below $`L+\eta`$ are exactly
+  those with $`U\in[L,L+\eta)`$ and their tentative labels are exact. Lower bound: restricting
   Min's rows cannot lower the root. Upper bound: the optimal mixture lives on rows whose
-  successors are all below $L$.
-- `bucketRun_invariant`, `bucketRun_complete`: induction over rounds; after $n$ rounds with
-  $n\eta>\max U$ every state is settled with its true label.
+  successors are all below $`L`$.
+- `bucketRun_invariant`, `bucketRun_complete`: induction over rounds; after $`n`$ rounds with
+  $`n\eta>\max U`$ every state is settled with its true label.
 - `bucket_run_stationary_saddle`: the combination, for the recursively defined payoff.
 
 ## 6. The literal trajectory payoff (paper, Sections 2 and 6)
@@ -100,16 +100,16 @@ Files `PathwiseBridge`, `PathMeasure`, `PathInitialLaw`, `FinitePathLaw`, `Prefi
 
 - `pathwise_lintegral_eq_sup_horizons`: monotone convergence for nonnegative stage costs.
 - `stepWeight`, `stepPMF`, `stepKernel`, `pathMeasure`: the one-step law
-  $\sigma\,\tau\,p$ on outcomes (state, Min action, Max action, successor), the kernels
+  $`\sigma\,\tau\,p`$ on outcomes (state, Min action, Max action, successor), the kernels
   indexed by complete prefixes, and the Ionescu-Tulcea measure `Kernel.trajMeasure`.
 - `pathMeasure_prefix_singleton_succ`, `pathMeasure_prefix_sum_succ`,
-  `pathMeasure_joint_lintegral`: the law of a prefix of length $n+1$ is the law of the
-  prefix of length $n$ times the next one-step law; sums over $n+1$ prefixes are split
+  `pathMeasure_joint_lintegral`: the law of a prefix of length $`n+1`$ is the law of the
+  prefix of length $`n`$ times the next one-step law; sums over $`n+1`$ prefixes are split
   into an old prefix and one new outcome (`PrefixSplit.lean`).
-- `pathMeasure_finite_horizon_law`: the expected cost of the first $n$ outcomes equals
+- `pathMeasure_finite_horizon_law`: the expected cost of the first $`n`$ outcomes equals
   `horizonCost n`, by induction using the one-step identities.
 - `pathMeasure_totalCost_eq_totalCost`: with monotone convergence, the integral of the
-  infinite sum equals `totalCost`, also when it is $+\infty$.
+  infinite sum equals `totalCost`, also when it is $`+\infty`$.
 
 ## 7. The headline
 
@@ -122,9 +122,9 @@ rewrites `totalCost` as the trajectory integral in the conclusion of
 ## 8. The example
 
 [`ExampleArithmetic.lean`](../StochasticLabelSetting/ExampleArithmetic.lean) checks the rational
-identities of the example by kernel computation (the entries $53/50$ and $167/200$, the
-mixed value, the margin inequalities, $379/400<1$, the back-edge comparison and the scalar root
-$97/100$ of the self-loop variant). [`Example.lean`](../StochasticLabelSetting/Example.lean) builds a
-`ValueCertificate` for the $2\times2$ matrix with uniform mixtures and proves the saddle
+identities of the example by kernel computation (the entries $`53/50`$ and $`167/200`$, the
+mixed value, the margin inequalities, $`379/400<1`$, the back-edge comparison and the scalar root
+$`97/100`$ of the self-loop variant). [`Example.lean`](../StochasticLabelSetting/Example.lean) builds a
+`ValueCertificate` for the $`2\times2`$ matrix with uniform mixtures and proves the saddle
 inequalities against every mixed reply (`example_exact_value`). The three-state game itself, and
 the verification that it satisfies the criterion, are not formalized.

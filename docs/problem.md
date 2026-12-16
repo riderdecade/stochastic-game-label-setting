@@ -21,16 +21,16 @@ SIAM J. Control Optim. 37(3), 1999. The problem is catalogued as `W4411674410_p0
 ([record](https://raw.githubusercontent.com/AI-in-Math-OR/open-problems-in-or/main/data/llm_math_export/problems/W4411674410_p0.json)).
 The catalog entry is generated from the paper text and marked unverified. Its
 background section writes the one-step equation as
-$U(x)=\min_a\max_b\bigl(C(x,a,b)+\sum_y p(x,a,b,y)U(y)\bigr)$ with $C\ge0$.
+$`U(x)=\min_a\max_b\bigl(C(x,a,b)+\sum_y p(x,a,b,y)U(y)\bigr)`$ with $`C\ge0`$.
 The publisher page of the journal version answers automated requests with HTTP 403; the
 link has not been checked.
 
 ## What kind of statement is asked for
 
 The passage asks for *criteria for applicability* of label setting. It is not a
-conjecture with a fixed yes/no answer. Any theorem of the form "under conditions $\mathcal C$
+conjecture with a fixed yes/no answer. Any theorem of the form "under conditions $`\mathcal C`$
 on the game, a label-setting method computes the value and optimal strategies" answers a
-case of it. The strength of an answer is measured by how wide $\mathcal C$ is; the criterion
+case of it. The strength of an answer is measured by how wide $`\mathcal C`$ is; the criterion
 proved here is one sufficient class, and its restrictions are listed below.
 
 ## The game as formalized
@@ -49,7 +49,7 @@ All names are in the namespace `MixedLabelSetting`.
 | Shifted payoff | `cost + Σ_y nonselfMass·U y − (1 − transition x a b (some x))·u` | `StochasticGame.shiftedPayoff` |
 | History-dependent strategies | for an arbitrary type `H` of histories and an update `advance h x a b y`, a mixed action for each history and state | `MinHistoryPolicy`, `MaxHistoryPolicy`, `HistoryUpdate` |
 | Stationary | the mixture does not depend on the history | the last two conjuncts of the main theorem |
-| Recursive payoff | horizon costs by backward recursion, total cost $=\sup_n$ of them, in `ENNReal` | `StochasticGame.horizonCost`, `StochasticGame.totalCost` |
+| Recursive payoff | horizon costs by backward recursion, total cost $`=\sup_n`$ of them, in `ENNReal` | `StochasticGame.horizonCost`, `StochasticGame.totalCost` |
 | Trajectory payoff | outcomes `GameStep g` = terminal mark or (state, Min action, Max action, successor); Ionescu-Tulcea measure on `ℕ → GameStep g`; the Lebesgue integral (in `ENNReal`) of the sum of stage costs | `StochasticGame.pathMeasure`, `StochasticGame.pathTotalCost` |
 
 ## The criterion as formalized
@@ -58,11 +58,11 @@ All names are in the namespace `MixedLabelSetting`.
 
 | Field | Meaning |
 | --- | --- |
-| `fallbackCost x y`, `fallbackGraph` | cost bounds $d_x(y)$ and a relation of fallback edges on `Option X` |
+| `fallbackCost x y`, `fallbackGraph` | cost bounds $`d_x(y)`$ and a relation of fallback edges on `Option X` |
 | `reachesTerminal` | from every `some x` the terminal is reachable along fallback edges |
 | `fallbackAction` | for every fallback edge `(x, y)` a Min action with `transition x a b y = 1` and `cost x a b ≤ fallbackCost x y` for all Max actions `b` |
 | `everySuccessorHasFallback` | every nonself successor of every action is a fallback target |
-| `margin` | for all `x a z b` with `z ∈ nonselfSupport x a`: $\sum_{y\in \mathrm{supp}\setminus\{z\}} p_x(a,b,y)\,d_x(y) < c_x(a,b)$ |
+| `margin` | for all `x a z b` with `z ∈ nonselfSupport x a`: $`\sum_{y\in \mathrm{supp}\setminus\{z\}} p_x(a,b,y)\,d_x(y) < c_x(a,b)`$ |
 
 The inequality `margin` is required for every `b`, also for columns with
 `transition x a b z = 0`.
@@ -71,13 +71,13 @@ The inequality `margin` is required for every `b`, also for columns with
 
 For a finite set `settled : Finset (Option X)`, a state `x` is `Usable` if
 `some x ∉ settled` and some action has `nonselfSupport x a ⊆ settled`. The tentative label
-`tentativeRoot settled U x` is the unique zero $u$ of the value of the restricted matrix
-$\bigl(\text{shiftedPayoff } x\,U\,u\,a\,b\bigr)_{a\ \text{with support}\subseteq\text{settled},\,b}$ (existence
+`tentativeRoot settled U x` is the unique zero $`u`$ of the value of the restricted matrix
+$`\bigl(\text{shiftedPayoff } x\,U\,u\,a\,b\bigr)_{a\ \text{with support}\subseteq\text{settled},\,b}`$ (existence
 and uniqueness: `StochasticGame.restricted_root_exists`, `restricted_root_unique`); the
 definition chooses that zero, and returns `0` when `x` is not usable.
 
 `bucketRun η n : BucketState X` (fields `settled`, `label`) starts with `settled = {none}`
-and all labels `0`. Step `k+1` uses $L=k\eta$: the candidates are the usable `x` with
+and all labels `0`. Step `k+1` uses $`L=k\eta`$: the candidates are the usable `x` with
 `tentativeRoot < L + η` (`bucketCandidates`); they are added to `settled` and their labels
 are set to their tentative labels (`bucketUpdate`).
 
@@ -99,19 +99,19 @@ Consequently the labels are the value of the game (for every `H`, `advance`) and
 `main_pathPayoff_eq_totalCost` says the trajectory integral equals the recursive
 `totalCost` for every pair of history policies.
 
-`main_example_exact_value`: for $M=\begin{pmatrix}53/50&167/200\\167/200&53/50\end{pmatrix}$
-and uniform mixtures $u$: $\mathrm{expected}\,M\,u\,\tau\le 379/400$ for every mixture $\tau$ of
-Max, and $379/400\le\mathrm{expected}\,M\,\sigma\,u$ for every mixture $\sigma$ of Min.
+`main_example_exact_value`: for $`M=\begin{pmatrix}53/50&167/200\\167/200&53/50\end{pmatrix}`$
+and uniform mixtures $`u`$: $`\mathrm{expected}\,M\,u\,\tau\le 379/400`$ for every mixture $`\tau`$ of
+Max, and $`379/400\le\mathrm{expected}\,M\,\sigma\,u`$ for every mixture $`\sigma`$ of Min.
 
 ## How this differs from the source text
 
 | Point | Source | Formalization |
 | --- | --- | --- |
 | Game | "two antagonistic players" determine the transition probabilities; no further detail in the passage | finite, zero-sum, simultaneous, mixed actions, perfect recall via `H` |
-| Pure vs mixed | the catalog paraphrase uses $\min_a\max_b$ of pure actions | value of the matrix game with full simplices; pure $\min\max$ is the special case in which Max observes Min's action and is a different equation |
-| Costs | not restricted in the passage; $\ge0$ in the catalog | strictly positive |
+| Pure vs mixed | the catalog paraphrase uses $`\min_a\max_b`$ of pure actions | value of the matrix game with full simplices; pure $`\min\max`$ is the special case in which Max observes Min's action and is a different equation |
+| Costs | not restricted in the passage; $`\ge0`$ in the catalog | strictly positive |
 | Question type | criteria | a sufficient criterion, justified by an algorithm |
-| Payoff | expected total cost until absorption | the same, in $[0,\infty]$ |
+| Payoff | expected total cost until absorption | the same, in $`[0,\infty]`$ |
 | Strategies compared | not specified | all history-dependent strategies for every history type and update rule; the saddle strategies are stationary |
 | Efficiency | label setting is meant to be efficient | not formalized: no running time, tentative labels are given by exact root oracles |
-| Example | none | the local $2\times2$ game only |
+| Example | none | the local $`2\times2`$ game only |
