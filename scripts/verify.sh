@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full verification: build, check the theorem statements and axioms, and replay the proofs in the kernel.
-# Run from anywhere:  scripts/verify.sh
+# From the repository root run bash scripts/verify.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -10,6 +10,8 @@ step "1/4 no sorry, new axioms or native_decide in the sources"
 PAT='\bsorry\b|^[[:space:]]*admit\b|^[[:space:]]*((private|protected|noncomputable)[[:space:]]+)*axiom[[:space:]]|native_decide|implemented_by|@\[extern|ofReduceBool|ofReduceNat|^[[:space:]]*set_option[[:space:]]+debug'
 if grep -rnE "$PAT" StochasticLabelSetting StochasticLabelSetting.lean --include='*.lean'; then
   echo "FAIL: forbidden construct"; exit 1
+elif [[ $? != 1 ]]; then
+  echo "FAIL: could not scan Lean sources" >&2; exit 1
 fi
 echo "none found"
 

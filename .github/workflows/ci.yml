@@ -6,16 +6,25 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          use-mathlib-cache: "true"
+          persist-credentials: false
+      # The CLI below fetches the Mathlib cache and builds the project once.
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: "false"
+          build: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
       - name: Check theorem statements, axioms and kernel replay
-        run: scripts/verify.sh
+        run: bash scripts/verify.sh
         env:
           LEAN_NUM_THREADS: "2"

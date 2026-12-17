@@ -110,7 +110,7 @@ $`(1,1)`$、$`(1.1,1.1)`$、$`(1.2,1.2)`$、$`(\tfrac{53}{50},\tfrac{167}{200})`
 ```sh
 git clone https://github.com/riderdecade/stochastic-game-label-setting.git stochastic-game-label-setting
 cd stochastic-game-label-setting
-scripts/verify.sh
+bash scripts/verify.sh
 ```
 
 脚本先下载预编译的 Mathlib，然后依次：
